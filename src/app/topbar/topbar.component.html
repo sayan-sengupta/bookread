@@ -1,0 +1,49 @@
+
+<header class="topbar">
+
+  <div class="topbar-left">
+    <h3>A quiet place for stories.</h3>
+    <p>Pick up where your imagination left off.</p>
+  </div>
+
+
+  <div class="topbar-actions">
+
+    <!-- SEARCH -->
+    <div class="search-box">
+
+      <lucide-icon name="search" [size]="18"></lucide-icon>
+
+      <input
+        type="text"
+        placeholder="Search your library..."
+        [(ngModel)]="searchText"
+        (keyup.enter)="onSearch()">
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+    <button
+      class="action-button"
+      title="Notifications"
+      (click)="onNotificationClick()">
+
+      <lucide-icon name="bell" [size]="19"></lucide-icon>
+
+    </button>
+
+
+    <!-- PROFILE -->
+    <button
+      class="profile-button"
+      title="Profile"
+      (click)="onProfileClick()">
+
+      <lucide-icon name="user-circle" [size]="25"></lucide-icon>
+
+    </button>
+
+  </div>
+
+</header>

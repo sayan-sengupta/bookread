@@ -1,0 +1,86 @@
+
+<aside class="sidebar" [class.collapsed]="isCollapsed">
+
+  <!-- BRAND -->
+  <div class="brand">
+
+    <div class="brand-icon">B</div>
+
+    <div class="brand-info">
+      <h2>BookRead</h2>
+      <span>YOUR PRIVATE LIBRARY</span>
+    </div>
+
+    <button
+      class="collapse-btn"
+      (click)="toggleSidebar()"
+      [title]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+
+      <lucide-icon
+        [name]="isCollapsed ? 'panel-left-open' : 'panel-left-close'"
+        [size]="19">
+      </lucide-icon>
+
+    </button>
+
+  </div>
+
+
+  <!-- NAVIGATION -->
+  <div class="navigation">
+
+    <p class="nav-heading">YOUR LIBRARY</p>
+
+    <a
+      *ngFor="let item of navigation"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-item"
+      [title]="isCollapsed ? item.label : ''">
+
+      <lucide-icon
+        [name]="item.icon"
+        [size]="19"
+        class="nav-icon">
+      </lucide-icon>
+
+      <span class="nav-label">{{ item.label }}</span>
+
+    </a>
+
+  </div>
+
+
+  <!-- BOTTOM SECTION -->
+  <div class="sidebar-bottom">
+
+    <a
+      routerLink="/settings"
+      routerLinkActive="active"
+      class="nav-item"
+      [title]="isCollapsed ? 'Settings' : ''">
+
+      <lucide-icon name="settings" [size]="19"></lucide-icon>
+
+      <span class="nav-label">Settings</span>
+
+    </a>
+
+
+    <!-- QUOTE -->
+    <div class="sidebar-quote">
+
+      <lucide-icon name="quote" [size]="20"></lucide-icon>
+
+      <p>
+        A reader lives a thousand lives before he dies.
+      </p>
+
+      <span>— George R. R. Martin</span>
+
+    </div>
+
+  </div>
+
+</aside>

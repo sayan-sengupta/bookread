@@ -1,0 +1,16 @@
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #111110;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.page-content {
+  padding: 0;
+}

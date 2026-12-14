@@ -1,0 +1,424 @@
+
+<div class="home-container">
+
+
+  <!-- ==============================
+       READING OVERVIEW
+  ================================= -->
+
+  <div class="reading-overview">
+
+    <div
+      class="overview-card"
+      *ngFor="let stat of readingStats">
+
+      <div class="card-header">
+
+        <span class="card-title">
+          {{ stat.title }}
+        </span>
+
+        <div class="card-icon" [ngClass]="stat.color">
+          {{ stat.icon }}
+        </div>
+
+      </div>
+
+      <div class="card-value">
+        {{ stat.value }}
+      </div>
+
+      <div class="card-description">
+        {{ stat.description }}
+      </div>
+
+      <div class="progress-container"
+           *ngIf="stat.progress !== undefined">
+
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            [style.width.%]="stat.progress">
+          </div>
+        </div>
+
+        <span>{{ stat.progress }}% completed</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       MAIN DASHBOARD CONTENT
+  ================================= -->
+
+  <div class="dashboard-content">
+
+
+    <!-- LEFT SECTION -->
+    <div class="dashboard-left">
+
+
+      <!-- READING STREAK CALENDAR -->
+
+      <div class="widget reading-streak">
+
+        <div class="widget-header">
+
+          <div>
+            <h3>Reading Activity</h3>
+            <p>Your reading journey over the last 12 months.</p>
+          </div>
+
+          <div class="streak-badge">
+            🔥 {{ currentStreak }} day streak
+          </div>
+
+        </div>
+
+
+        <div class="streak-summary">
+
+          <div class="streak-stat">
+            <span>Current Streak</span>
+            <strong>{{ currentStreak }} days</strong>
+          </div>
+
+          <div class="streak-stat">
+            <span>Longest Streak</span>
+            <strong>{{ longestStreak }} days</strong>
+          </div>
+
+          <div class="streak-stat">
+            <span>Total Reading Time</span>
+            <strong>{{ (totalMinutes / 60).toFixed(1) }} hrs</strong>
+          </div>
+
+        </div>
+
+
+        <div class="calendar-wrapper">
+
+          <div class="calendar-container">
+
+            <div class="month-labels">
+
+              <span
+                *ngFor="let month of monthLabels"
+                [style.grid-column]="month.weekIndex + 1">
+
+                {{ month.label }}
+
+              </span>
+
+            </div>
+
+
+            <div class="calendar-body">
+
+              <div class="weekday-labels">
+                <span>Mon</span>
+                <span>Wed</span>
+                <span>Fri</span>
+              </div>
+
+
+              <div class="activity-grid">
+
+                <div
+                  class="activity-week"
+                  *ngFor="let week of weeks">
+
+                  <div
+                    *ngFor="let day of week.days"
+                    class="activity-day"
+                    [ngClass]="'level-' + day.level"
+                    [class.future-day]="day.isFuture"
+                    [title]="day.tooltip">
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="calendar-legend">
+
+          <span>Less</span>
+
+          <div class="legend-box level-0"></div>
+          <div class="legend-box level-1"></div>
+          <div class="legend-box level-2"></div>
+          <div class="legend-box level-3"></div>
+          <div class="legend-box level-4"></div>
+
+          <span>More</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- RECENT BOOKS -->
+
+      <div class="widget recent-books">
+
+        <div class="widget-header">
+          <div>
+            <h3>Recent Books</h3>
+            <p>Books you've opened recently.</p>
+          </div>
+
+          <a routerLink="/library">View All →</a>
+        </div>
+
+
+        <div class="book-list">
+
+          <div
+            class="book-item"
+            *ngFor="let book of recentBooks">
+
+            <img [src]="book.cover" [alt]="book.title">
+
+            <div class="book-info">
+              <h4>{{ book.title }}</h4>
+              <p>{{ book.author }}</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CURRENTLY READING -->
+
+      <div class="widget currently-reading">
+
+        <div class="widget-header">
+          <div>
+            <h3>Currently Reading</h3>
+            <p>Continue where you left off.</p>
+          </div>
+
+          <a routerLink="/library">View All →</a>
+        </div>
+
+
+        <div class="currently-reading-list">
+
+          <div
+            class="reading-book"
+            *ngFor="let book of currentlyReading">
+
+            <img [src]="book.cover" [alt]="book.title">
+
+            <div class="reading-book-info">
+
+              <h4>{{ book.title }}</h4>
+              <p>{{ book.author }}</p>
+
+              <div class="progress-bar">
+                <div
+                  class="progress-fill"
+                  [style.width.%]="book.progress">
+                </div>
+              </div>
+
+              <span>{{ book.progress }}% completed</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- MONTHLY STATISTICS -->
+
+      <div class="widget monthly-statistics">
+
+        <div class="widget-header">
+          <div>
+            <h3>Monthly Reading Statistics</h3>
+            <p>Reading hours throughout the year.</p>
+          </div>
+        </div>
+
+
+        <div class="chart-container">
+
+          <div
+            class="chart-column"
+            *ngFor="let item of monthlyStatistics">
+
+            <span class="chart-value">
+              {{ item.hours }}
+            </span>
+
+            <div class="chart-bar-wrapper">
+
+              <div
+                class="chart-bar"
+                [style.height.%]="(item.hours / maxReadingHours) * 100">
+              </div>
+
+            </div>
+
+            <span class="chart-month">
+              {{ item.month }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SECTION -->
+    <div class="dashboard-right">
+
+
+      <!-- DAILY QUOTE -->
+
+      <div class="widget daily-quote">
+
+        <h3>Quote of the Day</h3>
+
+        <div class="quote-mark">“</div>
+
+        <p>{{ dailyQuote.quote }}</p>
+
+        <span>— {{ dailyQuote.author }}</span>
+
+      </div>
+
+
+      <!-- READING GOALS -->
+
+      <div class="widget reading-goals">
+
+        <div class="widget-header">
+          <div>
+            <h3>Reading Goals</h3>
+            <p>Your personal reading targets.</p>
+          </div>
+        </div>
+
+
+        <div
+          class="goal-item"
+          *ngFor="let goal of readingGoals">
+
+          <div class="goal-info">
+
+            <span>{{ goal.title }}</span>
+
+            <strong>
+              {{ goal.current }} / {{ goal.target }}
+              {{ goal.unit }}
+            </strong>
+
+          </div>
+
+          <div class="progress-bar">
+
+            <div
+              class="progress-fill"
+              [style.width.%]="(goal.current / goal.target) * 100">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- FAVOURITE BOOKS -->
+
+      <div class="widget favourite-books">
+
+        <div class="widget-header">
+          <div>
+            <h3>Favourite Books</h3>
+            <p>Your all-time favourites.</p>
+          </div>
+        </div>
+
+
+        <div class="favourite-list">
+
+          <div
+            class="favourite-book"
+            *ngFor="let book of favouriteBooks">
+
+            <img [src]="book.cover" [alt]="book.title">
+
+            <div>
+              <h4>{{ book.title }}</h4>
+              <p>{{ book.author }}</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- RECENTLY ADDED -->
+
+      <div class="widget recently-added">
+
+        <div class="widget-header">
+          <div>
+            <h3>Recently Added</h3>
+            <p>New additions to your library.</p>
+          </div>
+
+          <a routerLink="/library">View All →</a>
+        </div>
+
+
+        <div class="recently-added-list">
+
+          <div
+            class="added-book"
+            *ngFor="let book of recentlyAdded">
+
+            <img [src]="book.cover" [alt]="book.title">
+
+            <div>
+              <h4>{{ book.title }}</h4>
+              <p>{{ book.author }}</p>
+              <span>{{ book.status }}</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
